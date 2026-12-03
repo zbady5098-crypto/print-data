@@ -1,0 +1,20 @@
+# نموذج نشر على Render. الخدمة المجانية لا تحتفظ بالملفات، فالقرص الدائم (disk) يحتاج خطة مدفوعة.
+services:
+  - type: web
+    name: milano-press
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "1"
+      - key: PUBLIC_HTTPS
+        value: "1"
+      - key: ADMIN_CODE
+        sync: false        # يُطلب منك إدخاله عند الإنشاء (كود المدير، أرقام فقط)
